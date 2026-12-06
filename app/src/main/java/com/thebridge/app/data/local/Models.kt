@@ -10,6 +10,7 @@ enum class EventSource {
     WORD,
     CONVERSATION,
     SYSTEM,
+    SANCTUARY,
 }
 
 enum class ConversationActor {

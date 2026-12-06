@@ -5,8 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -37,6 +40,7 @@ import com.thebridge.app.ui.onboarding.CovenantIntro
 import com.thebridge.app.ui.onboarding.HomePorchIntro
 import com.thebridge.app.ui.onboarding.ModeSelector
 import com.thebridge.app.ui.onboarding.WalkthroughStop
+import com.thebridge.app.ui.sanctuary.Sanctuary
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -55,6 +59,7 @@ private const val ROUTE_WALKTHROUGH_STICKY_NOTES = "walkthrough_sticky_notes/{$A
 private const val ROUTE_WALKTHROUGH_WORSHIP_CENTER = "walkthrough_worship_center/{$ARG_AVATAR}"
 private const val ROUTE_WALKTHROUGH_CLOSING = "walkthrough_closing/{$ARG_AVATAR}"
 private const val ROUTE_HOME = "home"
+private const val ROUTE_SANCTUARY = "sanctuary"
 
 private fun walkthroughStickyNotesRoute(avatar: BiblicalAvatar) = "walkthrough_sticky_notes/${avatar.name}"
 private fun walkthroughWorshipCenterRoute(avatar: BiblicalAvatar) = "walkthrough_worship_center/${avatar.name}"
@@ -202,7 +207,24 @@ private fun BridgeRoot() {
         }
 
         composable(ROUTE_HOME) {
-            PlaceholderScreen("Home — porch-to-house transition, coming next")
+            // Temporary entry point until the house shell exists. Whether Sanctuary
+            // is a room in the house or the home itself is still Ricky's call.
+            PlaceholderScreen(
+                message = "Home — porch-to-house transition, coming next",
+                actionLabel = "Enter the Sanctuary",
+                onAction = { navController.navigate(ROUTE_SANCTUARY) },
+            )
+        }
+
+        composable(ROUTE_SANCTUARY) {
+            Sanctuary(
+                onCeremonyComplete = {
+                    // Ledger write for EventSource.SANCTUARY is deliberately not done
+                    // here yet: it lands with the append-only, hash-chained ledger
+                    // writer (BUILD_SPEC step 1) so the log never holds unchained rows.
+                    navController.popBackStack(ROUTE_HOME, inclusive = false)
+                }
+            )
         }
     }
 }
@@ -213,7 +235,11 @@ private fun LoadingScreen() {
 }
 
 @Composable
-private fun PlaceholderScreen(message: String) {
+private fun PlaceholderScreen(
+    message: String,
+    actionLabel: String? = null,
+    onAction: () -> Unit = {},
+) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -222,6 +248,10 @@ private fun PlaceholderScreen(message: String) {
         ) {
             Text(text = "The Bridge", style = MaterialTheme.typography.headlineMedium)
             Text(text = message, style = MaterialTheme.typography.bodyLarge)
+            if (actionLabel != null) {
+                Spacer(modifier = Modifier.height(32.dp))
+                Button(onClick = onAction) { Text(text = actionLabel) }
+            }
         }
     }
 }
