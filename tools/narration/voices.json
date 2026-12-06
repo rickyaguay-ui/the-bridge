@@ -1,0 +1,52 @@
+{
+  "source": "ElevenLabs default voices page (elevenlabs.io/docs/voices/default-voices), current voices only, checked 2026-12-06",
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_128",
+  "voices": {
+    "porch": {
+      "name": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "why": "Middle-aged, warm narration. A calm guide at the door, unlike any avatar's voice."
+    },
+    "david": {
+      "name": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "why": "Middle-aged male, British, warm narration. Psalmist and king."
+    },
+    "paul": {
+      "name": "Daniel",
+      "voice_id": "onwK4e9ZLuTAKqWW03F9",
+      "why": "Middle-aged male, British, authoritative. The letter writer."
+    },
+    "peter": {
+      "name": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "why": "Middle-aged male, deep, plain. The fisherman."
+    },
+    "moses": {
+      "name": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "why": "Old male, trustworthy narration. Moses led Israel from age 80."
+    },
+    "mary": {
+      "name": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "why": "Middle-aged female, British, warm. Jesus's mother."
+    },
+    "mary_magdalene": {
+      "name": "Alice",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "why": "Middle-aged female, British, confident. First witness of the resurrection."
+    },
+    "rahab": {
+      "name": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "why": "Young female, soft. Kept from the old Avatar Studios map."
+    },
+    "ruth": {
+      "name": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "why": "Young female, expressive. The young widow."
+    }
+  }
+}

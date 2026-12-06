@@ -1,0 +1,44 @@
+name: Generate narration audio
+
+# Manual only. Generates each narration line once with ElevenLabs and commits
+# the MP3s back to the branch it was run on. Lines whose file already exists
+# are skipped, so a re-run never re-spends credits on them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narration-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Proofread against the locked copy
+        run: python3 tools/narration/generate.py --check
+
+      - name: Generate missing narration files
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 tools/narration/generate.py
+
+      - name: Commit audio back to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/narration
+          if git diff --cached --quiet; then
+            echo "No new audio to commit."
+          else
+            git commit -m "Add generated narration audio"
+            git push
+          fi

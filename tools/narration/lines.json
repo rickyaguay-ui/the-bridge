@@ -1,0 +1,145 @@
+{
+  "note": "Generated from the locked copy in HomePorchIntro.kt NARRATION_LINES and AvatarWalkthrough.kt NARRATION. Do not edit by hand; generate.py fails if this file and the Kotlin source disagree.",
+  "lines": [
+    {
+      "speaker": "porch",
+      "file": "porch_1.mp3",
+      "text": "You're here."
+    },
+    {
+      "speaker": "porch",
+      "file": "porch_2.mp3",
+      "text": "This is the porch. Yours, now."
+    },
+    {
+      "speaker": "porch",
+      "file": "porch_3.mp3",
+      "text": "In a moment, you'll choose how you want to walk through this — and who walks with you."
+    },
+    {
+      "speaker": "porch",
+      "file": "porch_4.mp3",
+      "text": "Take your time. There's no wrong door."
+    },
+    {
+      "speaker": "david",
+      "file": "david_sticky_notes.mp3",
+      "text": "Leave a note here — whatever's on your mind, whatever you need to say."
+    },
+    {
+      "speaker": "david",
+      "file": "david_worship_center.mp3",
+      "text": "Come here when you need to be still. Even I needed that more than I let on."
+    },
+    {
+      "speaker": "david",
+      "file": "david_closing.mp3",
+      "text": "There's more ahead. Let's go find it."
+    },
+    {
+      "speaker": "paul",
+      "file": "paul_sticky_notes.mp3",
+      "text": "Write it down. Sometimes putting words to it is half the work."
+    },
+    {
+      "speaker": "paul",
+      "file": "paul_worship_center.mp3",
+      "text": "This is a place to just be quiet with God for a while."
+    },
+    {
+      "speaker": "paul",
+      "file": "paul_closing.mp3",
+      "text": "Still more to explore. Keep going."
+    },
+    {
+      "speaker": "peter",
+      "file": "peter_sticky_notes.mp3",
+      "text": "Say what's true, even if it's messy. This is a safe place for that."
+    },
+    {
+      "speaker": "peter",
+      "file": "peter_worship_center.mp3",
+      "text": "Some things you don't need to figure out — just sit with them here."
+    },
+    {
+      "speaker": "peter",
+      "file": "peter_closing.mp3",
+      "text": "There's more waiting. Come on."
+    },
+    {
+      "speaker": "moses",
+      "file": "moses_sticky_notes.mp3",
+      "text": "Leave it here. You don't need the right words, just honest ones."
+    },
+    {
+      "speaker": "moses",
+      "file": "moses_worship_center.mp3",
+      "text": "This is where you go to just listen for a while."
+    },
+    {
+      "speaker": "moses",
+      "file": "moses_closing.mp3",
+      "text": "More is ahead when you're ready for it."
+    },
+    {
+      "speaker": "mary",
+      "file": "mary_sticky_notes.mp3",
+      "text": "Leave what you're carrying here."
+    },
+    {
+      "speaker": "mary",
+      "file": "mary_worship_center.mp3",
+      "text": "A quiet place to just be, without needing to understand everything yet."
+    },
+    {
+      "speaker": "mary",
+      "file": "mary_closing.mp3",
+      "text": "There's more ahead, even if you don't know it all yet."
+    },
+    {
+      "speaker": "rahab",
+      "file": "rahab_sticky_notes.mp3",
+      "text": "This is a safe place to leave what's heavy."
+    },
+    {
+      "speaker": "rahab",
+      "file": "rahab_worship_center.mp3",
+      "text": "Come sit a while. You belong here."
+    },
+    {
+      "speaker": "rahab",
+      "file": "rahab_closing.mp3",
+      "text": "There's more ahead for you too."
+    },
+    {
+      "speaker": "ruth",
+      "file": "ruth_sticky_notes.mp3",
+      "text": "Leave what's on your heart here."
+    },
+    {
+      "speaker": "ruth",
+      "file": "ruth_worship_center.mp3",
+      "text": "This is where you gather what you need."
+    },
+    {
+      "speaker": "ruth",
+      "file": "ruth_closing.mp3",
+      "text": "I'll be here. Come back when you need me."
+    },
+    {
+      "speaker": "mary_magdalene",
+      "file": "mary_magdalene_sticky_notes.mp3",
+      "text": "Leave it here — whatever you need to say."
+    },
+    {
+      "speaker": "mary_magdalene",
+      "file": "mary_magdalene_worship_center.mp3",
+      "text": "This is where you catch your breath."
+    },
+    {
+      "speaker": "mary_magdalene",
+      "file": "mary_magdalene_closing.mp3",
+      "text": "There's more to see. Come find it."
+    }
+  ]
+}
