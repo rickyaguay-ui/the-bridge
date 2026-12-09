@@ -5,8 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -26,6 +29,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.thebridge.app.data.local.UserMode
 import com.thebridge.app.data.local.UserProfileEntity
 import com.thebridge.app.onboarding.AppScreen
 import com.thebridge.app.onboarding.ModeSelectionUpdater
@@ -37,6 +41,7 @@ import com.thebridge.app.ui.onboarding.CovenantIntro
 import com.thebridge.app.ui.onboarding.HomePorchIntro
 import com.thebridge.app.ui.onboarding.ModeSelector
 import com.thebridge.app.ui.onboarding.WalkthroughStop
+import com.thebridge.app.ui.sanctuary.Sanctuary
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -49,23 +54,36 @@ class MainActivity : ComponentActivity() {
 private const val ROUTE_COVENANT = "covenant"
 private const val ROUTE_HOME_PORCH_INTRO = "home_porch_intro"
 private const val ROUTE_MODE_SELECT = "mode_select"
-private const val ROUTE_AVATAR_SELECTION = "avatar_selection"
+private const val ARG_MODE = "mode"
 private const val ARG_AVATAR = "avatar"
-private const val ROUTE_WALKTHROUGH_STICKY_NOTES = "walkthrough_sticky_notes/{$ARG_AVATAR}"
-private const val ROUTE_WALKTHROUGH_WORSHIP_CENTER = "walkthrough_worship_center/{$ARG_AVATAR}"
-private const val ROUTE_WALKTHROUGH_CLOSING = "walkthrough_closing/{$ARG_AVATAR}"
+private const val ROUTE_AVATAR_SELECTION = "avatar_selection/{$ARG_MODE}"
+private const val ROUTE_WALKTHROUGH_STICKY_NOTES = "walkthrough_sticky_notes/{$ARG_MODE}/{$ARG_AVATAR}"
+private const val ROUTE_WALKTHROUGH_WORSHIP_CENTER = "walkthrough_worship_center/{$ARG_MODE}/{$ARG_AVATAR}"
+private const val ROUTE_WALKTHROUGH_CLOSING = "walkthrough_closing/{$ARG_MODE}/{$ARG_AVATAR}"
 private const val ROUTE_HOME = "home"
+private const val ROUTE_SANCTUARY = "sanctuary"
 
-private fun walkthroughStickyNotesRoute(avatar: BiblicalAvatar) = "walkthrough_sticky_notes/${avatar.name}"
-private fun walkthroughWorshipCenterRoute(avatar: BiblicalAvatar) = "walkthrough_worship_center/${avatar.name}"
-private fun walkthroughClosingRoute(avatar: BiblicalAvatar) = "walkthrough_closing/${avatar.name}"
+private fun avatarSelectionRoute(mode: UserMode) = "avatar_selection/${mode.name}"
+private fun walkthroughStickyNotesRoute(mode: UserMode, avatar: BiblicalAvatar) =
+    "walkthrough_sticky_notes/${mode.name}/${avatar.name}"
+private fun walkthroughWorshipCenterRoute(mode: UserMode, avatar: BiblicalAvatar) =
+    "walkthrough_worship_center/${mode.name}/${avatar.name}"
+private fun walkthroughClosingRoute(mode: UserMode, avatar: BiblicalAvatar) =
+    "walkthrough_closing/${mode.name}/${avatar.name}"
+
+private val modeAndAvatarArgs = listOf(
+    navArgument(ARG_MODE) { type = NavType.StringType },
+    navArgument(ARG_AVATAR) { type = NavType.StringType },
+)
 
 // AppScreen.LOADING is never returned by OnboardingRouter.resolve(); this branch
 // exists only so the `when` stays exhaustive against the shared enum.
 private fun routeFor(screen: AppScreen): String = when (screen) {
     AppScreen.LOADING -> ROUTE_COVENANT
     AppScreen.COVENANT -> ROUTE_COVENANT
-    AppScreen.MODE_SELECT -> ROUTE_MODE_SELECT
+    // Resuming before onboarding finished replays the porch, which leads into
+    // Mode Selector, so Layers 3 and 4 are never skipped.
+    AppScreen.MODE_SELECT -> ROUTE_HOME_PORCH_INTRO
     AppScreen.HOME -> ROUTE_HOME
 }
 
@@ -124,26 +142,28 @@ private fun BridgeRoot() {
             ModeSelector(
                 currentMode = null,
                 onModeSelected = { mode ->
-                    scope.launch {
-                        val current = dao.getProfile()
-                        if (current != null) {
-                            dao.upsertProfile(ModeSelectionUpdater.apply(current, mode))
-                        }
-                        navController.navigate(ROUTE_AVATAR_SELECTION) {
-                            popUpTo(ROUTE_MODE_SELECT) { inclusive = true }
-                        }
+                    // Mode is carried through avatar choice and the walkthrough and
+                    // saved only when onboarding finishes. Saving it here sent anyone
+                    // who closed the app mid-onboarding straight to Home on relaunch,
+                    // skipping avatar choice and the walkthrough for good.
+                    navController.navigate(avatarSelectionRoute(mode)) {
+                        popUpTo(ROUTE_MODE_SELECT) { inclusive = true }
                     }
                 }
             )
         }
 
-        composable(ROUTE_AVATAR_SELECTION) {
+        composable(
+            route = ROUTE_AVATAR_SELECTION,
+            arguments = listOf(navArgument(ARG_MODE) { type = NavType.StringType }),
+        ) { backStackEntry ->
+            val mode = UserMode.valueOf(backStackEntry.arguments!!.getString(ARG_MODE)!!)
             AvatarSelection(
                 currentAvatar = null,
                 onAvatarSelected = { avatar ->
                     // Avatar choice is not yet persisted — no schema field exists for it
                     // yet and this contract didn't call for adding one. See PR notes.
-                    navController.navigate(walkthroughStickyNotesRoute(avatar)) {
+                    navController.navigate(walkthroughStickyNotesRoute(mode, avatar)) {
                         popUpTo(ROUTE_AVATAR_SELECTION) { inclusive = true }
                     }
                 }
@@ -152,15 +172,16 @@ private fun BridgeRoot() {
 
         composable(
             route = ROUTE_WALKTHROUGH_STICKY_NOTES,
-            arguments = listOf(navArgument(ARG_AVATAR) { type = NavType.StringType }),
+            arguments = modeAndAvatarArgs,
         ) { backStackEntry ->
+            val mode = UserMode.valueOf(backStackEntry.arguments!!.getString(ARG_MODE)!!)
             val avatar = BiblicalAvatar.valueOf(backStackEntry.arguments!!.getString(ARG_AVATAR)!!)
             AvatarWalkthroughStop(
                 avatar = avatar,
                 stop = WalkthroughStop.STICKY_NOTES,
                 actionLabel = "Next",
                 onAction = {
-                    navController.navigate(walkthroughWorshipCenterRoute(avatar)) {
+                    navController.navigate(walkthroughWorshipCenterRoute(mode, avatar)) {
                         popUpTo(ROUTE_WALKTHROUGH_STICKY_NOTES) { inclusive = true }
                     }
                 }
@@ -169,15 +190,16 @@ private fun BridgeRoot() {
 
         composable(
             route = ROUTE_WALKTHROUGH_WORSHIP_CENTER,
-            arguments = listOf(navArgument(ARG_AVATAR) { type = NavType.StringType }),
+            arguments = modeAndAvatarArgs,
         ) { backStackEntry ->
+            val mode = UserMode.valueOf(backStackEntry.arguments!!.getString(ARG_MODE)!!)
             val avatar = BiblicalAvatar.valueOf(backStackEntry.arguments!!.getString(ARG_AVATAR)!!)
             AvatarWalkthroughStop(
                 avatar = avatar,
                 stop = WalkthroughStop.WORSHIP_CENTER,
                 actionLabel = "Next",
                 onAction = {
-                    navController.navigate(walkthroughClosingRoute(avatar)) {
+                    navController.navigate(walkthroughClosingRoute(mode, avatar)) {
                         popUpTo(ROUTE_WALKTHROUGH_WORSHIP_CENTER) { inclusive = true }
                     }
                 }
@@ -186,23 +208,47 @@ private fun BridgeRoot() {
 
         composable(
             route = ROUTE_WALKTHROUGH_CLOSING,
-            arguments = listOf(navArgument(ARG_AVATAR) { type = NavType.StringType }),
+            arguments = modeAndAvatarArgs,
         ) { backStackEntry ->
+            val mode = UserMode.valueOf(backStackEntry.arguments!!.getString(ARG_MODE)!!)
             val avatar = BiblicalAvatar.valueOf(backStackEntry.arguments!!.getString(ARG_AVATAR)!!)
             AvatarWalkthroughStop(
                 avatar = avatar,
                 stop = WalkthroughStop.CLOSING,
                 actionLabel = "Enter",
                 onAction = {
-                    navController.navigate(ROUTE_HOME) {
-                        popUpTo(ROUTE_WALKTHROUGH_CLOSING) { inclusive = true }
+                    scope.launch {
+                        val current = dao.getProfile()
+                        if (current != null) {
+                            dao.upsertProfile(ModeSelectionUpdater.apply(current, mode))
+                        }
+                        navController.navigate(ROUTE_HOME) {
+                            popUpTo(ROUTE_WALKTHROUGH_CLOSING) { inclusive = true }
+                        }
                     }
                 }
             )
         }
 
         composable(ROUTE_HOME) {
-            PlaceholderScreen("Home — porch-to-house transition, coming next")
+            // Temporary entry point until the house shell exists. Whether Sanctuary
+            // is a room in the house or the home itself is still Ricky's call.
+            PlaceholderScreen(
+                message = "Home — porch-to-house transition, coming next",
+                actionLabel = "Enter the Sanctuary",
+                onAction = { navController.navigate(ROUTE_SANCTUARY) },
+            )
+        }
+
+        composable(ROUTE_SANCTUARY) {
+            Sanctuary(
+                onCeremonyComplete = {
+                    // Ledger write for EventSource.SANCTUARY is deliberately not done
+                    // here yet: it lands with the append-only, hash-chained ledger
+                    // writer (BUILD_SPEC step 1) so the log never holds unchained rows.
+                    navController.popBackStack(ROUTE_HOME, inclusive = false)
+                }
+            )
         }
     }
 }
@@ -213,7 +259,11 @@ private fun LoadingScreen() {
 }
 
 @Composable
-private fun PlaceholderScreen(message: String) {
+private fun PlaceholderScreen(
+    message: String,
+    actionLabel: String? = null,
+    onAction: () -> Unit = {},
+) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -222,6 +272,10 @@ private fun PlaceholderScreen(message: String) {
         ) {
             Text(text = "The Bridge", style = MaterialTheme.typography.headlineMedium)
             Text(text = message, style = MaterialTheme.typography.bodyLarge)
+            if (actionLabel != null) {
+                Spacer(modifier = Modifier.height(32.dp))
+                Button(onClick = onAction) { Text(text = actionLabel) }
+            }
         }
     }
 }
