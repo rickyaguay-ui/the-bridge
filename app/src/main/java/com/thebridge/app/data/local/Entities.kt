@@ -95,3 +95,12 @@ data class UserEventEntity(
     val payload: String,
     val createdAtEpochMillis: Long,
 )
+
+@Entity(tableName = "stones_of_remembrance", indices = [Index(value = ["createdAtEpochMillis"])])
+data class StoneOfRemembranceEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val whatIAsked: String,
+    val whatGodDid: String,
+    val rememberedOnLabel: String,
+    val createdAtEpochMillis: Long,
+)

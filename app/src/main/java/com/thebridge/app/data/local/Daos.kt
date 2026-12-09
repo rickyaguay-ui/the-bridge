@@ -53,3 +53,15 @@ interface EventLogDao {
     @Insert
     suspend fun insertEvent(event: UserEventEntity): Long
 }
+
+@Dao
+interface StoneOfRemembranceDao {
+    @Query("SELECT * FROM stones_of_remembrance ORDER BY createdAtEpochMillis DESC")
+    suspend fun getAllStones(): List<StoneOfRemembranceEntity>
+
+    @Insert
+    suspend fun insertStone(stone: StoneOfRemembranceEntity): Long
+
+    @Query("DELETE FROM stones_of_remembrance WHERE id = :id")
+    suspend fun deleteStoneById(id: Long)
+}
