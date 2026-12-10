@@ -33,6 +33,9 @@ fun HomeScreen(
     stoneCount: Int,
     recentEventCount: Int,
     onOpenSanctuary: () -> Unit,
+    onOpenFollowerPlan: () -> Unit,
+    onOpenPsalmsProverbs: () -> Unit,
+    onOpenStickyNotes: () -> Unit,
     onOpenStones: () -> Unit,
     onOpenAskFurther: () -> Unit,
 ) {
@@ -57,6 +60,20 @@ fun HomeScreen(
             )
 
             HomeFeatureCard(
+                title = "Thirty mornings",
+                subtitle = "One short Bible reading. Then you can stop.",
+                actionLabel = "Begin",
+                onClick = onOpenFollowerPlan,
+            )
+
+            HomeFeatureCard(
+                title = "Psalms & Proverbs",
+                subtitle = "A few verses for what you are carrying.",
+                actionLabel = "Open",
+                onClick = onOpenPsalmsProverbs,
+            )
+
+            HomeFeatureCard(
                 title = "Armor of God",
                 subtitle = "Six pieces. One quiet yes at a time.",
                 actionLabel = "Begin",
@@ -64,11 +81,18 @@ fun HomeScreen(
             )
 
             HomeFeatureCard(
+                title = "Sticky Note Ministries",
+                subtitle = "Leave what you need to say.",
+                actionLabel = "Open",
+                onClick = onOpenStickyNotes,
+            )
+
+            HomeFeatureCard(
                 title = "Stones of Remembrance",
                 subtitle = if (stoneCount == 0) {
                     "What God has already done."
                 } else {
-                    "$stoneCount stones laid on this device."
+                    "What God has already done."
                 },
                 actionLabel = "Open",
                 onClick = onOpenStones,

@@ -65,3 +65,15 @@ interface StoneOfRemembranceDao {
     @Query("DELETE FROM stones_of_remembrance WHERE id = :id")
     suspend fun deleteStoneById(id: Long)
 }
+
+@Dao
+interface StickyNoteDao {
+    @Query("SELECT * FROM sticky_notes WHERE archived = 0 ORDER BY updatedAtEpochMillis DESC")
+    suspend fun getActiveNotes(): List<StickyNoteEntity>
+
+    @Insert
+    suspend fun insertNote(note: StickyNoteEntity): Long
+
+    @Query("UPDATE sticky_notes SET archived = 1, updatedAtEpochMillis = :updatedAt WHERE id = :id")
+    suspend fun archiveNoteById(id: Long, updatedAt: Long)
+}

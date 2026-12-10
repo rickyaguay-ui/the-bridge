@@ -104,3 +104,13 @@ data class StoneOfRemembranceEntity(
     val rememberedOnLabel: String,
     val createdAtEpochMillis: Long,
 )
+
+@Entity(tableName = "sticky_notes", indices = [Index(value = ["archived", "updatedAtEpochMillis"])])
+data class StickyNoteEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val noteText: String,
+    val categoryTag: String,
+    val archived: Boolean = false,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+)

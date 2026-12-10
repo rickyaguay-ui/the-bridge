@@ -27,14 +27,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.thebridge.app.data.local.EventSource
+import com.thebridge.app.data.local.StickyNoteEntity
 import com.thebridge.app.data.local.StoneOfRemembranceEntity
 import com.thebridge.app.data.local.UserEventEntity
 import com.thebridge.app.data.local.UserProfileEntity
+import com.thebridge.app.data.local.WordProgressEntity
 import com.thebridge.app.onboarding.AppScreen
 import com.thebridge.app.onboarding.ModeSelectionUpdater
 import com.thebridge.app.onboarding.OnboardingRouter
 import com.thebridge.app.ui.home.AskFurtherScreen
 import com.thebridge.app.ui.home.HomeScreen
+import com.thebridge.app.ui.home.StickyNotesScreen
 import com.thebridge.app.ui.home.StonesOfRemembranceScreen
 import com.thebridge.app.ui.onboarding.AvatarSelection
 import com.thebridge.app.ui.onboarding.AvatarWalkthroughStop
@@ -44,6 +47,8 @@ import com.thebridge.app.ui.onboarding.HomePorchIntro
 import com.thebridge.app.ui.onboarding.ModeSelector
 import com.thebridge.app.ui.onboarding.WalkthroughStop
 import com.thebridge.app.ui.sanctuary.Sanctuary
+import com.thebridge.app.ui.word.FollowerPlanScreen
+import com.thebridge.app.ui.word.PsalmProverbLibraryScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -63,6 +68,9 @@ private const val ROUTE_WALKTHROUGH_WORSHIP_CENTER = "walkthrough_worship_center
 private const val ROUTE_WALKTHROUGH_CLOSING = "walkthrough_closing/{$ARG_AVATAR}"
 private const val ROUTE_HOME = "home"
 private const val ROUTE_SANCTUARY = "sanctuary"
+private const val ROUTE_FOLLOWER_PLAN = "follower_plan"
+private const val ROUTE_PSALMS_PROVERBS = "psalms_proverbs"
+private const val ROUTE_STICKY_NOTES = "sticky_notes"
 private const val ROUTE_STONES = "stones"
 private const val ROUTE_ASK_FURTHER = "ask_further"
 
@@ -238,8 +246,124 @@ private fun BridgeRoot() {
                 stoneCount = stoneCount,
                 recentEventCount = eventCount,
                 onOpenSanctuary = { navController.navigate(ROUTE_SANCTUARY) },
+                onOpenFollowerPlan = { navController.navigate(ROUTE_FOLLOWER_PLAN) },
+                onOpenPsalmsProverbs = { navController.navigate(ROUTE_PSALMS_PROVERBS) },
+                onOpenStickyNotes = { navController.navigate(ROUTE_STICKY_NOTES) },
                 onOpenStones = { navController.navigate(ROUTE_STONES) },
                 onOpenAskFurther = { navController.navigate(ROUTE_ASK_FURTHER) },
+            )
+        }
+
+        composable(ROUTE_FOLLOWER_PLAN) {
+            val wordDao = remember { app.database.wordDao() }
+            val eventDao = remember { app.database.eventLogDao() }
+            var completedKeys by remember { mutableStateOf<Set<String>>(emptySet()) }
+
+            LaunchedEffect(Unit) {
+                completedKeys = wordDao.getWordProgress()
+                    .filter { it.completedAtEpochMillis != null }
+                    .map { it.contentKey }
+                    .toSet()
+            }
+
+            FollowerPlanScreen(
+                completedKeys = completedKeys,
+                onMarkRead = { day ->
+                    scope.launch {
+                        val now = System.currentTimeMillis()
+                        wordDao.upsertWordProgress(
+                            WordProgressEntity(
+                                contentKey = day.contentKey,
+                                lastViewedAtEpochMillis = now,
+                                completedAtEpochMillis = now,
+                            )
+                        )
+                        eventDao.insertEvent(
+                            UserEventEntity(
+                                source = EventSource.WORD,
+                                eventType = "follower_morning_read",
+                                payload = day.contentKey,
+                                createdAtEpochMillis = now,
+                            )
+                        )
+                        completedKeys = completedKeys + day.contentKey
+                    }
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(ROUTE_PSALMS_PROVERBS) {
+            val eventDao = remember { app.database.eventLogDao() }
+            PsalmProverbLibraryScreen(
+                onCategoryOpened = { cat ->
+                    scope.launch {
+                        eventDao.insertEvent(
+                            UserEventEntity(
+                                source = EventSource.WORD,
+                                eventType = "psalm_proverb_opened",
+                                payload = cat.id,
+                                createdAtEpochMillis = System.currentTimeMillis(),
+                            )
+                        )
+                    }
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(ROUTE_STICKY_NOTES) {
+            val stickyDao = remember { app.database.stickyNoteDao() }
+            val eventDao = remember { app.database.eventLogDao() }
+            var notes by remember { mutableStateOf<List<StickyNoteEntity>>(emptyList()) }
+
+            LaunchedEffect(Unit) {
+                notes = stickyDao.getActiveNotes()
+            }
+
+            StickyNotesScreen(
+                notes = notes,
+                onAddNote = { text, tag ->
+                    scope.launch {
+                        val now = System.currentTimeMillis()
+                        stickyDao.insertNote(
+                            StickyNoteEntity(
+                                noteText = text,
+                                categoryTag = tag,
+                                createdAtEpochMillis = now,
+                                updatedAtEpochMillis = now,
+                            )
+                        )
+                        eventDao.insertEvent(
+                            UserEventEntity(
+                                source = EventSource.SYSTEM,
+                                eventType = "sticky_note_pinned",
+                                payload = tag,
+                                createdAtEpochMillis = now,
+                            )
+                        )
+                        notes = stickyDao.getActiveNotes()
+                    }
+                },
+                onArchiveNote = { id ->
+                    scope.launch {
+                        stickyDao.archiveNoteById(id, System.currentTimeMillis())
+                        notes = stickyDao.getActiveNotes()
+                    }
+                },
+                onSharedNote = { tag ->
+                    scope.launch {
+                        eventDao.insertEvent(
+                            UserEventEntity(
+                                source = EventSource.SYSTEM,
+                                eventType = "sticky_note_shared",
+                                payload = tag,
+                                createdAtEpochMillis = System.currentTimeMillis(),
+                            )
+                        )
+                    }
+                },
+                onBack = { navController.popBackStack() },
             )
         }
 
