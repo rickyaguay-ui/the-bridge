@@ -1,6 +1,10 @@
 package com.thebridge.app.ui.home
 
+import android.content.Intent
+import android.media.MediaPlayer
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,15 +17,30 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.thebridge.app.data.local.UserMode
+import com.thebridge.app.R
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 
 private val Charcoal = Color(0xFF0A0500)
 private val Gold = Color(0xFFD4AF37)
@@ -39,6 +58,13 @@ fun HomeScreen(
     onOpenStones: () -> Unit,
     onOpenAskFurther: () -> Unit,
 ) {
+    val context = LocalContext.current
+    var isPlaying by remember { mutableStateOf(false) }
+    val player = remember { MediaPlayer.create(context, R.raw.wind_down_prayer) }
+    DisposableEffect(player) {
+        player?.setOnCompletionListener { isPlaying = false }
+        onDispose { player?.release() }
+    }
     Surface(modifier = Modifier.fillMaxSize(), color = Charcoal) {
         Column(
             modifier = Modifier
@@ -58,6 +84,29 @@ fun HomeScreen(
                 color = Parchment.copy(alpha = 0.85f),
                 fontSize = 15.sp,
             )
+
+            Surface(modifier = Modifier.fillMaxWidth(), color = Color(0xFF160D04), border = BorderStroke(1.dp, Gold.copy(alpha = .4f)), shape = RoundedCornerShape(16.dp)) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Image(painterResource(R.drawable.porch_door_scene), "Sanctuary porch", Modifier.fillMaxWidth().height(180.dp))
+                    Text("Sanctuary Porch", color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("Come in. Let the day wait outside.", color = Parchment)
+                    Button(onClick = onOpenSanctuary) { Text("Enter Sanctuary") }
+                }
+            }
+            Surface(modifier = Modifier.fillMaxWidth(), color = Color(0xFF160D04), shape = RoundedCornerShape(14.dp)) {
+                androidx.compose.foundation.layout.Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.MusicNote, null, tint = Gold)
+                    Text("Wind-Down Audio", Modifier.weight(1f).padding(start = 8.dp), color = Parchment)
+                    IconButton(onClick = { if (isPlaying) { player?.pause(); isPlaying = false } else { player?.start(); isPlaying = true } }) {
+                        Icon(if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Toggle playback", tint = Gold)
+                    }
+                }
+            }
+            androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Button(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("spotify:search:worship"))) } }) { Text("Spotify") }
+                Button(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://music.apple.com/search?term=worship"))) } }) { Text("Apple Music") }
+                Button(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://music.youtube.com/search?q=worship"))) } }) { Text("YouTube Music") }
+            }
 
             HomeFeatureCard(
                 title = "Thirty mornings",

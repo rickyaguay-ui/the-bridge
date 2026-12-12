@@ -3,6 +3,7 @@ package com.thebridge.app.ui.home
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,9 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -141,6 +145,12 @@ fun StickyNotesScreen(
                             Text(text = note.categoryTag, color = Gold, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             Text(text = note.noteText, color = Parchment, fontSize = 15.sp)
                             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                if (note.categoryTag.contains("prayer", ignoreCase = true)) {
+                                    TextButton(onClick = { onArchiveNote(note.id) }) {
+                                        Icon(Icons.Rounded.LocalFireDepartment, contentDescription = null, tint = Gold)
+                                        Text("Offer Up / Burn", color = Gold, fontSize = 12.sp)
+                                    }
+                                }
                                 TextButton(onClick = {
                                     onSharedNote(note.categoryTag)
                                     StickyNoteExporter.shareNote(context, note.noteText, note.categoryTag)

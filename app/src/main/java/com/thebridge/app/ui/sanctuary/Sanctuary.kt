@@ -252,28 +252,14 @@ private fun ArmoredClosing(onContinue: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        // Closing placeholder — the ONLY armor art still missing. The six
-        // individual pieces are now real illustrations; this is the seventh
-        // asset: either those six composited onto one base figure, or a
-        // single illustration showing all pieces worn together. Not sourced
-        // yet. Sized 16:9 to match the six real plates, so dropping the
-        // asset in is a swap to Image() with no layout change.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(16f / 9f)
-                .background(Charcoal)
-                .border(width = 2.dp, color = Gold, shape = RoundedCornerShape(16.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = "(fully armored — placeholder)",
-                color = Gold.copy(alpha = 0.7f),
-                fontSize = 14.sp,
-                fontStyle = FontStyle.Italic,
-                textAlign = TextAlign.Center,
-            )
-        }
+        Image(
+            painter = painterResource(R.drawable.sanctuary_full_armor),
+            contentDescription = "Fully armored figure",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+                .clip(RoundedCornerShape(16.dp))
+                .border(2.dp, Gold, RoundedCornerShape(16.dp)),
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
 

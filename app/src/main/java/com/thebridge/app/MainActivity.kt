@@ -47,6 +47,7 @@ import com.thebridge.app.ui.onboarding.HomePorchIntro
 import com.thebridge.app.ui.onboarding.ModeSelector
 import com.thebridge.app.ui.onboarding.WalkthroughStop
 import com.thebridge.app.ui.sanctuary.Sanctuary
+import com.thebridge.app.ui.theme.BridgeTheme
 import com.thebridge.app.ui.word.FollowerPlanScreen
 import com.thebridge.app.ui.word.PsalmProverbLibraryScreen
 import kotlinx.coroutines.launch
@@ -54,7 +55,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { BridgeRoot() }
+        setContent { BridgeTheme { BridgeRoot() } }
     }
 }
 

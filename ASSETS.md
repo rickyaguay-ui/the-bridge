@@ -28,6 +28,16 @@ relied on from memory. Add a new entry any time an asset is added.
 ## Images
 
 ### `app/src/main/res/drawable/porch_door_scene.jpg`
+- **Content:** Sanctuary Porch hero scene.
+- **Generated with:** Flux.
+- **Added:** Phase 3.
+
+### `app/src/main/res/drawable/sanctuary_full_armor.jpg`
+- **Content:** Fully armored Sanctuary closing scene.
+- **Generated with:** Flux.
+- **Added:** Phase 3.
+
+### `app/src/main/res/drawable/porch_door_scene.jpg`
 - **Content:** Lit stone-archway doorway scene (lantern, warm wood door,
   candle visible through the open doorway) — used as the Home/Porch Intro
   focal scene, replacing an earlier geometric Canvas-drawn placeholder.
@@ -103,6 +113,11 @@ pieces at full resolution would put the set near ~3.7MB, and ~4.3MB once the
 composite lands.
 
 ## Audio
+
+### `app/src/main/res/raw/wind_down_prayer.mp3`
+- **Content:** Wind-down prayer audio.
+- **Generated with:** ElevenLabs.
+- **Added:** Phase 3.
 
 ### Embedded in `covenant_intro.mp4` (previously a standalone
 `covenant_swell.mp3` raw resource, removed once muxed into the video)

@@ -1,0 +1,30 @@
+{
+  "projectName": "the-bridge-phase3",
+  "goal": "Upgrade The Bridge with unified BridgeTheme, Material Icons Rounded polish, Cloudflare Flux Sanctuary & Porch artwork, ElevenLabs offline res/raw audio narration, and ritualized Sticky Note Burn + Worship/Wind-down Sanctuary.",
+  "workspace": "C:\\Users\\ricky\\code\\the-bridge",
+  "gitRemote": "https://github.com/rickyaguayjr2026-sketch/the-bridge.git",
+  "deployTarget": "Debug APK (Gradle + Android Studio / GitHub Actions CI)",
+  "contracts": {
+    "filesToCreateOrEdit": [
+      "app/build.gradle.kts",
+      "app/src/main/java/com/thebridge/app/ui/theme/BridgeTheme.kt",
+      "app/src/main/java/com/thebridge/app/ui/home/HomeScreen.kt",
+      "app/src/main/java/com/thebridge/app/ui/home/StickyNotesScreen.kt",
+      "app/src/main/java/com/thebridge/app/ui/sanctuary/Sanctuary.kt",
+      "app/src/main/java/com/thebridge/app/ui/onboarding/HomePorchIntro.kt",
+      "app/src/main/res/drawable/porch_door_scene.jpg",
+      "app/src/main/res/drawable/sanctuary_full_armor.jpg",
+      "app/src/main/res/raw/wind_down_prayer.mp3",
+      "ASSETS.md"
+    ],
+    "noPlaceholders": true
+  },
+  "lanes": {
+    "grok": "Write calm, deeply reverent ElevenLabs narration scripts + Cloudflare Flux art prompts",
+    "flux": "Generate porch_door_scene.jpg and sanctuary_full_armor.jpg via generate-flux-asset.ps1",
+    "elevenlabs": "Generate wind_down_prayer.mp3 into res/raw/ using ELEVENLABS_API_KEY",
+    "codex": "Implement BridgeTheme.kt, Material Icons Rounded, Sticky Note Burn animation/ritual, Sanctuary closing art + music deep links, and audio playback",
+    "antigravity": "Pure Orchestrator: diff review + Gradle/CI verification + ASSETS.md audit"
+  },
+  "verifyCommand": ".\\gradlew.bat testDebugUnitTest assembleDebug"
+}
