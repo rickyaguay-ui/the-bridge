@@ -1,4 +1,4 @@
-package com.thebridge.app.ui.onboarding
+import androidx.compose.material3.TextButton\npackage com.thebridge.app.ui.onboarding
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
