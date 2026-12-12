@@ -131,3 +131,15 @@ composite lands.
     app — a creative implementation, not standalone redistribution.
 - **Added:** 2026-07-04
 - **Used in:** Covenant Intro splash sequence
+
+
+### `app/src/main/res/raw/porch_welcome.mp3`
+- **Content:** Welcome audio for the Home/Porch introduction.
+- **Added:** Phase 3.
+
+### Cloudflare Flux illustrations ? `app/src/main/res/drawable/`
+- `porch_door_scene.jpg` ? Sanctuary Porch doorway scene.
+- `sanctuary_full_armor.jpg` ? Fully armored Sanctuary closing scene.
+- `armor_breastplate_of_righteousness.jpg` ? Breastplate of Righteousness plate.
+- `armor_shoes_of_the_gospel_of_peace.jpg` ? Shoes of the Gospel of Peace plate.
+- **Generated with:** Cloudflare Flux.

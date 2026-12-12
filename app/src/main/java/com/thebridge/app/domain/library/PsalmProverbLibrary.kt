@@ -1,28 +1,29 @@
 package com.thebridge.app.domain.library
 
 /**
- * Locked 12-category Psalms & Proverbs structure (offline-first).
+ * Locked 12-category Psalms & Proverbs structure (offline-first, public-domain KJV).
  */
 data class PsalmProverbCategory(
     val id: String,
     val title: String,
     val sampleReference: String,
     val sampleLine: String,
+    val passages: List<Pair<String, String>> = emptyList(),
 )
 
 object PsalmProverbCatalog {
     val categories: List<PsalmProverbCategory> = listOf(
-        PsalmProverbCategory("stillness", "Stillness", "Psalm 46:10", "Be still, and know that I am God."),
-        PsalmProverbCategory("wisdom", "Wisdom", "Proverbs 3:5-6", "Trust in the Lord with all your heart."),
-        PsalmProverbCategory("courage", "Courage", "Psalm 27:1", "The Lord is my light and my salvation."),
-        PsalmProverbCategory("peace", "Peace", "Psalm 29:11", "The Lord blesses his people with peace."),
-        PsalmProverbCategory("gratitude", "Gratitude", "Psalm 107:1", "Give thanks to the Lord, for he is good."),
-        PsalmProverbCategory("mercy", "Mercy", "Psalm 103:8", "The Lord is compassionate and gracious."),
-        PsalmProverbCategory("guidance", "Guidance", "Proverbs 16:9", "In their hearts humans plan their course, but the Lord establishes their steps."),
-        PsalmProverbCategory("refuge", "Refuge", "Psalm 91:1-2", "Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty."),
-        PsalmProverbCategory("honesty", "Honesty", "Psalm 51:10", "Create in me a pure heart, O God."),
-        PsalmProverbCategory("patience", "Patience", "Psalm 37:7", "Be still before the Lord and wait patiently for him."),
-        PsalmProverbCategory("strength", "Strength", "Psalm 28:7", "The Lord is my strength and my shield."),
-        PsalmProverbCategory("hope", "Hope", "Psalm 130:5", "I wait for the Lord, my whole being waits, and in his word I put my hope."),
+        PsalmProverbCategory("stillness", "Be Still", "Psalm 46:10", "Be still, and know that I am God", listOf("Psalm 46:10" to "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", "Psalm 4:4" to "Stand in awe, and sin not: commune with your own heart upon your bed, and be still. Selah.", "Psalm 131:2" to "Surely I have behaved and quieted myself, as a child that is weaned of his mother: my soul is even as a weaned child.")),
+        PsalmProverbCategory("wisdom", "The Beginning of Wisdom", "Proverbs 9:10", "The fear of the LORD is the beginning of wisdom", listOf("Proverbs 9:10" to "The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding.", "Proverbs 3:5" to "Trust in the LORD with all thine heart; and lean not unto thine own understanding.", "Proverbs 2:6" to "For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding.")),
+        PsalmProverbCategory("courage", "Be of Good Courage", "Psalm 27:14", "Wait on the LORD: be of good courage", listOf("Psalm 27:14" to "Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.", "Psalm 31:24" to "Be of good courage, and he shall strengthen your heart, all ye that hope in the LORD.", "Psalm 27:1" to "The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?")),
+        PsalmProverbCategory("peace", "Blessed with Peace", "Psalm 29:11", "The LORD will bless his people with peace", listOf("Psalm 29:11" to "The LORD will give strength unto his people; the LORD will bless his people with peace.", "Psalm 4:8" to "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.", "Psalm 119:165" to "Great peace have they which love thy law: and nothing shall offend them.")),
+        PsalmProverbCategory("gratitude", "Give Thanks", "Psalm 136:1", "O give thanks unto the LORD; for he is good", listOf("Psalm 136:1" to "O give thanks unto the LORD; for he is good: for his mercy endureth for ever.", "Psalm 100:4" to "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.", "Psalm 92:1" to "It is a good thing to give thanks unto the LORD, and to sing praises unto thy name, O most High:")),
+        PsalmProverbCategory("mercy", "Plenteous in Mercy", "Psalm 103:8", "The LORD is merciful and gracious", listOf("Psalm 103:8" to "The LORD is merciful and gracious, slow to anger, and plenteous in mercy.", "Psalm 23:6" to "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.", "Proverbs 3:3" to "Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart:")),
+        PsalmProverbCategory("guidance", "A Lamp unto My Feet", "Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path", listOf("Psalm 119:105" to "Thy word is a lamp unto my feet, and a light unto my path.", "Psalm 32:8" to "I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.", "Proverbs 3:6" to "In all thy ways acknowledge him, and he shall direct thy paths.")),
+        PsalmProverbCategory("refuge", "Our Refuge", "Psalm 46:1", "God is our refuge and strength, a very present help in trouble", listOf("Psalm 46:1" to "God is our refuge and strength, a very present help in trouble.", "Psalm 91:2" to "I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust.", "Psalm 62:7" to "In God is my salvation and my glory: the rock of my strength, and my refuge, is in God.")),
+        PsalmProverbCategory("honesty", "Deal Truly", "Proverbs 12:22", "They that deal truly are his delight", listOf("Proverbs 12:22" to "Lying lips are abomination to the LORD: but they that deal truly are his delight.", "Psalm 15:2" to "He that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart.", "Proverbs 12:19" to "The lip of truth shall be established for ever: but a lying tongue is but for a moment.")),
+        PsalmProverbCategory("patience", "Wait Patiently", "Psalm 40:1", "I waited patiently for the LORD", listOf("Psalm 40:1" to "I waited patiently for the LORD; and he inclined unto me, and heard my cry.", "Psalm 37:7" to "Rest in the LORD, and wait patiently for him: fret not thyself because of him who prospereth in his way, because of the man who bringeth wicked devices to pass.", "Proverbs 14:29" to "He that is slow to wrath is of great understanding: but he that is hasty of spirit exalteth folly.")),
+        PsalmProverbCategory("strength", "My Strength and My Shield", "Psalm 28:7", "The LORD is my strength and my shield", listOf("Psalm 28:7" to "The LORD is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.", "Psalm 18:32" to "It is God that girdeth me with strength, and maketh my way perfect.", "Psalm 73:26" to "My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.")),
+        PsalmProverbCategory("hope", "Hope Thou in God", "Psalm 42:11", "Hope thou in God: for I shall yet praise him", listOf("Psalm 42:11" to "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.", "Psalm 71:5" to "For thou art my hope, O Lord GOD: thou art my trust from my youth.", "Psalm 130:5" to "I wait for the LORD, my soul doth wait, and in his word do I hope.")),
     )
 }

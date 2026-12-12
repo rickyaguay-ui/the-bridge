@@ -52,6 +52,7 @@ fun FollowerPlanScreen(
                 Text(text = "TODAY", color = Gold, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Text(text = current.title, color = Parchment, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Text(text = current.scriptureRef, color = Gold, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Text(text = current.scriptureText, color = Parchment, fontSize = 17.sp, lineHeight = 25.sp)
                 Text(text = current.promptLine, color = Parchment.copy(alpha = 0.85f), fontSize = 15.sp)
 
                 Spacer(modifier = Modifier.weight(1f))

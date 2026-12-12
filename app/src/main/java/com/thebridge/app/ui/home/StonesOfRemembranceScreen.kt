@@ -145,9 +145,9 @@ fun StonesOfRemembranceScreen(
             ) {
                 items(stones, key = { it.id }) { stone ->
                     Surface(
-                        color = Color(0xFF160D04),
-                        border = BorderStroke(1.dp, Gold.copy(alpha = 0.35f)),
-                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFF21170D),
+                        border = BorderStroke(2.dp, Gold.copy(alpha = 0.42f)),
+                        shape = RoundedCornerShape(18.dp),
                     ) {
                         Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
@@ -156,7 +156,7 @@ fun StonesOfRemembranceScreen(
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
-                            Text(text = stone.whatGodDid, color = Parchment, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                            Text(text = stone.whatGodDid, color = Parchment, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                             Text(text = "Asked: ${stone.whatIAsked}", color = Parchment.copy(alpha = 0.7f), fontSize = 13.sp)
                             TextButton(onClick = { onDeleteStone(stone.id) }) {
                                 Text("Remove this stone", color = Parchment.copy(alpha = 0.6f), fontSize = 12.sp)

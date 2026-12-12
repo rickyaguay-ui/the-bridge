@@ -15,6 +15,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.media.MediaPlayer
+import com.thebridge.app.R
 
 private val Charcoal = Color(0xFF0A0500)
 private val Gold = Color(0xFFD4AF37)
@@ -37,12 +43,6 @@ private val Parchment = Color(0xFFF5E8C7)
  * actually navigates to; Closing has no stub header, just the sign-off.
  */
 enum class WalkthroughStop { STICKY_NOTES, WORSHIP_CENTER, CLOSING }
-
-private val STOP_TITLES: Map<WalkthroughStop, String?> = mapOf(
-    WalkthroughStop.STICKY_NOTES to "Sticky Note Ministries",
-    WalkthroughStop.WORSHIP_CENTER to "Worship Center",
-    WalkthroughStop.CLOSING to null,
-)
 
 // Locked narration copy — do not alter. All 8 avatars x 3 stops.
 private val NARRATION: Map<BiblicalAvatar, Map<WalkthroughStop, String>> = mapOf(
@@ -97,7 +97,10 @@ fun AvatarWalkthroughStop(
 ) {
     val portraitRes = AVATAR_PORTRAITS.getValue(avatar)
     val narration = NARRATION.getValue(avatar).getValue(stop)
-    val stubTitle = STOP_TITLES[stop]
+    val context = LocalContext.current
+    val player = remember(context) { MediaPlayer.create(context, R.raw.porch_welcome) }
+    DisposableEffect(player) { onDispose { player?.release() } }
+    LaunchedEffect(stop) { if (stop == WalkthroughStop.STICKY_NOTES) { player?.seekTo(0); player?.start() } }
 
     Surface(modifier = Modifier.fillMaxSize(), color = Charcoal) {
         Column(
@@ -105,11 +108,7 @@ fun AvatarWalkthroughStop(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            if (stubTitle != null) {
-                Text(text = stubTitle, color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Text(text = "(Coming soon)", color = Gold.copy(alpha = 0.6f), fontSize = 13.sp)
-                Spacer(modifier = Modifier.height(24.dp))
-            }
+            Text(text = when(stop) { WalkthroughStop.STICKY_NOTES -> "Sticky Note Ministries"; WalkthroughStop.WORSHIP_CENTER -> "Worship Center"; WalkthroughStop.CLOSING -> "Your Sanctuary" }, color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
 
             Image(
                 painter = painterResource(id = portraitRes),
@@ -130,7 +129,13 @@ fun AvatarWalkthroughStop(
                 lineHeight = 26.sp,
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(20.dp))
+
+            TextButton(onClick = { player?.seekTo(0); player?.start() }) {
+                Text(if (stop == WalkthroughStop.STICKY_NOTES) "Replay Welcome" else "Play Welcome", color = Gold)
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
 
             Button(
                 onClick = onAction,

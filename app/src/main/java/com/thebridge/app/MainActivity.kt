@@ -455,17 +455,3 @@ private fun BridgeRoot() {
 private fun LoadingScreen() {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
 }
-
-@Composable
-private fun PlaceholderScreen(message: String) {
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(text = "The Bridge", style = MaterialTheme.typography.headlineMedium)
-            Text(text = message, style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}

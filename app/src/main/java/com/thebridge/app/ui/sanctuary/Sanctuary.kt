@@ -1,5 +1,9 @@
 package com.thebridge.app.ui.sanctuary
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -146,17 +151,41 @@ enum class ArmorPiece(
 @Composable
 fun Sanctuary(onCeremonyComplete: () -> Unit) {
     var stepIndex by remember { mutableIntStateOf(0) }
+    var showStonePrompt by remember { mutableStateOf(false) }
     val pieces = ArmorPiece.entries
-    val isClosingState = stepIndex >= pieces.size
 
     Surface(modifier = Modifier.fillMaxSize(), color = Charcoal) {
-        if (!isClosingState) {
-            ArmorStep(
-                piece = pieces[stepIndex],
-                onConfirm = { stepIndex += 1 },
-            )
-        } else {
-            ArmoredClosing(onContinue = onCeremonyComplete)
+        AnimatedContent(
+            targetState = stepIndex,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            label = "sanctuary_step",
+        ) { targetStep ->
+            if (targetStep < pieces.size) {
+                ArmorStep(piece = pieces[targetStep], onConfirm = { stepIndex += 1 })
+            } else if (showStonePrompt) {
+                StoneMilestonePrompt(
+                    onSetStone = onCeremonyComplete,
+                    onSkip = onCeremonyComplete,
+                )
+            } else {
+                ArmoredClosing(onContinue = { showStonePrompt = true })
+            }
+        }
+    }
+}
+
+@Composable
+private fun StoneMilestonePrompt(onSetStone: () -> Unit, onSkip: () -> Unit) {
+    Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Text("A moment to remember", color = Gold, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(16.dp))
+        Text("Set a Stone of Remembrance?", color = Parchment, fontSize = 18.sp, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(28.dp))
+        Button(onClick = onSetStone, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Charcoal), modifier = Modifier.fillMaxWidth()) {
+            Text("Set a stone", fontWeight = FontWeight.Bold)
+        }
+        androidx.compose.material3.TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
+            Text("Maybe later", color = Parchment)
         }
     }
 }

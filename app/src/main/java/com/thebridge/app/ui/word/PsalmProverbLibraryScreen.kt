@@ -48,10 +48,31 @@ fun PsalmProverbLibraryScreen(
             ) {
                 Text(text = "THE WORD", color = Gold, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Text(text = current.title, color = Parchment, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                Text(text = current.sampleReference, color = Gold, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                Text(text = current.sampleLine, color = Parchment.copy(alpha = 0.9f), fontSize = 17.sp)
+                val passages = current.passages.ifEmpty {
+                    listOf(current.sampleReference to current.sampleLine)
+                }
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(passages) { (reference, verseText) ->
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            color = Color(0xFF160D04),
+                            border = BorderStroke(1.dp, Gold.copy(alpha = 0.45f)),
+                            shape = RoundedCornerShape(10.dp),
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(text = reference, color = Gold, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(text = verseText, color = Parchment.copy(alpha = 0.9f), fontSize = 17.sp)
+                            }
+                        }
+                    }
+                }
 
-                Spacer(modifier = Modifier.weight(1f))
                 OutlinedButton(
                     onClick = { selected = null },
                     modifier = Modifier.fillMaxWidth().height(46.dp),
