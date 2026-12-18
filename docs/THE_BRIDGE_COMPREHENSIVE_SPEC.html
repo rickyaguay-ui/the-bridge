@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Bridge — Comprehensive Build Specification</title>
+  <style>
+    @page { size: 210mm 297mm; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { background-color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+        html { background-color: #1f1f1f; }
+    }
+    body {
+        padding: 24px 0;
+        margin: 0 auto;
+        max-width: 1160px !important;
+        border: none !important;
+        background: transparent !important;
+        font-family: 'Georgia', 'Times New Roman', serif;
+        color: #1c1917;
+    }
+    .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto 12px auto;
+        padding: 18mm 18mm 12mm 18mm;
+        background-color: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+    @media screen and (max-width: 600px) {
+        body { padding: 16px 0; }
+        .page {
+            width: 100%;
+            margin: 0 auto 8px auto;
+            border: none;
+            padding: 12px 20px;
+        }
+    }
+    .page-content {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .page-content > * + * { margin-top: 20px; }
+    .page-content > :is(h1, h2, h3, h4) + * { margin-top: 8px; }
+    .page-footer {
+        flex-shrink: 0;
+        margin-top: auto;
+        padding-top: 4mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.5pt;
+        color: #57534e;
+        border-top: 1px solid #e7e5e4;
+    }
+    @media print {
+        *, *::before, *::after {
+            box-shadow: none !important;
+            text-shadow: none !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        body { padding: 0; background: none; }
+        .page {
+            margin: 0;
+            border: none;
+            break-after: page;
+            page-break-after: always;
+        }
+        .page:last-child { break-after: auto; page-break-after: auto; }
+    }
+    .title-block { border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; }
+    .doc-kicker {
+        font-size: 9.5pt;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8b5a2b;
+        margin: 0 0 4px 0;
+    }
+    h1 { font-size: 20pt; line-height: 1.2; color: #1e3a5f; margin: 0 0 6px 0; }
+    .doc-subtitle { font-size: 11pt; line-height: 1.4; color: #44403c; margin: 0; }
+    h2 {
+        font-size: 14pt;
+        line-height: 1.3;
+        color: #1e3a5f;
+        border-bottom: 1px solid #d6d3d1;
+        padding-bottom: 4px;
+        margin: 0;
+    }
+    h3 { font-size: 11.5pt; line-height: 1.35; color: #8b5a2b; margin: 0; }
+    p { font-size: 11pt; line-height: 1.5; margin: 0; overflow-wrap: break-word; }
+    ul, ol { font-size: 11pt; line-height: 1.5; margin: 0; padding-left: 20px; }
+    li + li { margin-top: 6px; }
+    .lead-in {
+        border-left: 4px solid #8b5a2b;
+        padding: 8px 12px;
+        background-color: #faf8f5;
+        font-size: 11pt;
+        line-height: 1.5;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+        line-height: 1.4;
+        table-layout: fixed;
+    }
+    thead { display: table-header-group; }
+    th {
+        background-color: #1e3a5f;
+        color: #ffffff;
+        text-align: left;
+        padding: 7px 8px;
+        border: 1px solid #1e3a5f;
+        font-weight: bold;
+    }
+    td {
+        padding: 7px 8px;
+        border: 1px solid #d6d3d1;
+        vertical-align: top;
+        overflow-wrap: break-word;
+    }
+    tbody tr:nth-child(even) td { background-color: #fafaf9; }
+    code, pre { font-family: 'Courier New', Courier, monospace; font-size: 9.5pt; line-height: 1.4; }
+    pre {
+        background-color: #f5f5f4;
+        border: 1px solid #d6d3d1;
+        padding: 10px 12px;
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="page-content">
+      <header class="title-block">
+        <p class="doc-kicker">C4 Ministries • Native Android &amp; Media Pipeline Specification</p>
+        <h1>The Bridge (the-bridge) — Build Spec &amp; Diagnostic</h1>
+        <p class="doc-subtitle">Event-Sourced Spiritual Companion Architecture, Four Operational Modes, Sticky Notes Ministries, and Zero-Per-Call-API Asset &amp; Narration Handoff</p>
+      </header>
+
+      <p>This specification defines the build architecture, privacy boundaries, visual tile mechanics, and media generation pipeline for <strong>The Bridge</strong> (native Android Kotlin and Jetpack Compose, originating under <code>rickyaquayjr2026-sketch/the-bridge</code>). It is designed so your Antigravity control room CLI can inspect the existing repository, avoid past web-builder bottlenecks, and produce C4 Ministries artwork and ElevenLabs narration without per-call paid API keys.</p>
+
+      <div class="lead-in">
+        <strong>Repository &amp; Research Scope Note:</strong> Live GitHub file trees, local PC directories, and external site internals are not directly browsable here; Antigravity should verify exact Gradle modules, packages, and existing event schemas in the local workspace before editing code. The 2026 church app benchmarks below reflect industry patterns across leading church platforms (such as Subsplash, Pushpay, Tithely, and Planning Center).
+      </div>
+
+      <h2>1. Repository Diagnostic &amp; 2026 Church App Benchmarks</h2>
+      <p>Earlier prototypes and handoff notes establish a strong foundation for <strong>The Bridge</strong>: an append-only event log, multi-phase Android builds, local-first persistence, and a media workflow pairing CLI image generation with ElevenLabs audio. Moving from earlier web-builder prototypes into a native Android app removes browser layout constraints and enables reliable offline spiritual tracking, local media uri handling, and smooth layered mosaic rendering.</p>
+      <p>Modern 2026 church platforms emphasize live and on-demand media, push reminders, volunteer and event boards, prayer walls, and staff dashboards, often at recurring subscription tiers with rigid templates. <strong>The Bridge</strong> differentiates itself by centering personal spiritual memory, caregiver accessibility, copyright-safe local church customization, strict privacy aggregation on shared prayer boards, and pastor-assistive tools that preserve the shepherd&#39;s voice and doctrine.</p>
+
+      <h2>2. Four Operational Modes &amp; Core Mechanics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 22%;">Mode</th>
+            <th scope="col" style="width: 44%;">Core Capabilities &amp; User Experience</th>
+            <th scope="col" style="width: 34%;">Data, Safety &amp; Access Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Follower Mode</strong></td>
+            <td>Guided daily walk, Scripture and reading milestones, &ldquo;My Walk&rdquo; path checkmarks, and unlocking stained-glass Stones of Remembrance tiles.</td>
+            <td>Appends milestone, reading, and prayer events to the local append-only event log; only aggregated anonymous themes leave personal scope.</td>
+          </tr>
+          <tr>
+            <td><strong>Abide Mode</strong></td>
+            <td>Quiet reflective space reviewing &ldquo;My Walk&rdquo; history: stronghold victories, ongoing growth areas, and earlier prayers that carry new meaning over time.</td>
+            <td>Non-abrasive, reflective timeline derived from append-only events; encourages gratitude and discernment rather than pressure or guilt.</td>
+          </tr>
+          <tr>
+            <td><strong>Caregiver Mode</strong></td>
+            <td>Built for family caregivers, homebound members, and people with disabilities worshiping remotely. Supports user-uploaded church/screen photos and YouTube deep links to a local church.</td>
+            <td>Uses local image URIs supplied by the user/caregiver to avoid third-party copyright risk; launches verified YouTube channel or stream deep links.</td>
+          </tr>
+          <tr>
+            <td><strong>Shepherd OAuth Mode</strong></td>
+            <td>Hidden from normal selection menus until OAuth + shepherd verification completes. Includes personal walk tools, pastor/doctrine study aids, congregation pulse dashboard, prayer dispatch prompts, announcements, and volunteer/planning board.</td>
+            <td>Strict gatekeeping (hidden until verified); dashboard shows usage and anonymized category counts (such as grief, health, or housing/job provision), never raw private entries or identities.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. &ldquo;My Walk&rdquo; Path, Stones of Remembrance &amp; Sticky Notes Ministries</h2>
+      <p><strong>&ldquo;My Walk&rdquo; Path &amp; Stained-Glass Mosaic:</strong> Every recorded action in the append-only event log updates the user&#39;s visible path (&ldquo;My Walk&rdquo;) with checkmarks leading to a Stones of Remembrance floor-and-wall mosaic inspired by grand classical tiled floors and luminous stained glass. Each unlocked stone illuminates a segment of a recognizable biblical scene—such as the <em>Garden of Eden</em>, <em>Noah&#39;s Ark &amp; Covenant Rainbow</em>, <em>Wilderness &amp; Tablets</em>, <em>Nativity</em>, or <em>The Last Supper</em>—creating a personal memorial of spiritual milestones, stronghold victories, and evolved prayers.</p>
+      <p><strong>Sticky Notes Ministries &amp; Frankincense Rise:</strong> Follower, Abide, and Shepherd modes connect through a shared community corkboard using generic, anonymous subjects grouped into color-coded batches (such as grief, healing, peace, and provision like housing or work). Behind the scenes, aggregate counts surface patterns—for example, showing that seven members are currently navigating grief—without exposing who posted or private details. When a prayer is submitted, a visual frankincense-smoke rise animation carries the prayer upward before placing a color-coded note on the corkboard.</p>
+
+      <h2>4. C4 Ministries Artwork, Scripts &amp; ElevenLabs Pipeline</h2>
+      <p>All visual and audio assets should be generated in batch via your CLI FLUX setup and ElevenLabs account using a single manifest so Android draws and narration stay synchronized without per-call paid API charges.</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 24%;">Asset Group</th>
+            <th scope="col" style="width: 38%;">Target Paths &amp; Variants</th>
+            <th scope="col" style="width: 38%;">FLUX &amp; ElevenLabs Pairing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Remembrance Mosaic Tiles</strong></td>
+            <td><code>assets/c4/remembrance/&lt;scene&gt;/base_grid.png</code>, <code>stone_01..04.png</code>, <code>full_mosaic.png</code></td>
+            <td>Stained-glass lead-came floor/wall tile style; paired with 1–2 sentence reflection + Scripture narration in ElevenLabs.</td>
+          </tr>
+          <tr>
+            <td><strong>Era &amp; Sanctuary Icons</strong></td>
+            <td><code>assets/c4/era/</code> (cross, shepherd staff, menorah/tabernacle, scroll, loaves/chalice)</td>
+            <td>Consistent C4 Ministries stained-glass icon set for cards, milestones, and Caregiver/Shepherd UI panels.</td>
+          </tr>
+          <tr>
+            <td><strong>Sticky Notes &amp; Frankincense</strong></td>
+            <td><code>assets/c4/corkboard/batch_&lt;topic&gt;.png</code>, <code>frankincense_wisp.png</code></td>
+            <td>Color-coded topic badges + rising frankincense visual asset paired with short prayer prompt lines.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5. Manifest Schema &amp; Antigravity Control Room Handoff</h2>
+      <pre>{
+  "project": "the-bridge",
+  "art_director": "C4 Ministries",
+  "style_anchor": "luminous jewel-toned stained glass floor and wall mosaic, dark lead came lines, kiln glass texture, warm radiance, no text, no watermarks",
+  "modes": ["follower", "abide", "caregiver", "shepherd_oauth_hidden"],
+  "corkboard_batches": ["grief", "healing", "peace", "provision"],
+  "assets": [
+    {
+      "id": "eden_stone_01",
+      "scene": "eden",
+      "kind": "mosaic_stone",
+      "image_out": "bridge-media-pack/artwork/remembrance/eden/stone_01.png",
+      "audio_out": "bridge-media-pack/audio/narration/eden_stone_01.mp3",
+      "flux_prompt": "Glowing emerald and gold stained glass mosaic tile depicting Tree of Life and morning light, dark lead came lines, kiln glass texture, no text, no watermarks",
+      "narration_text": "First stone set in place: light and life in the garden. Each faithful step builds your remembrance."
+    }
+  ]
+}</pre>
+      <p><strong>Antigravity CLI Command:</strong> Inspect <code>the-bridge</code> (and any legacy <code>prezapp.com</code> web-builder patterns/bottlenecks if present), preserve the append-only event log, implement or wire Follower, Abide, Caregiver (local church photos + YouTube deep links), hidden verified Shepherd OAuth mode, and color-coded Sticky Notes Ministries with frankincense-rise feedback, and run the batch generator reading <code>c4_bridge_manifest.json</code> via your CLI FLUX and ElevenLabs setup.</p>
+    </div>
+    <footer class="page-footer">
+      <span>The Bridge — Comprehensive Build Specification (C4 Ministries)</span>
+      <span>Page 1 of 1</span>
+    </footer>
+  </section>
+</body>
+</html>
