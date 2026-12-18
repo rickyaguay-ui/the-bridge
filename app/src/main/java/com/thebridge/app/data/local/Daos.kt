@@ -77,3 +77,24 @@ interface StickyNoteDao {
     @Query("UPDATE sticky_notes SET archived = 1, updatedAtEpochMillis = :updatedAt WHERE id = :id")
     suspend fun archiveNoteById(id: Long, updatedAt: Long)
 }
+
+@Dao
+interface WalkMilestoneDao {
+    @Query("SELECT * FROM walk_milestones ORDER BY unlockedAtEpochMillis DESC")
+    suspend fun getAllMilestones(): List<WalkMilestoneEntity>
+
+    @Query("SELECT * FROM walk_milestones WHERE mosaicPackId = :packId ORDER BY unlockedAtEpochMillis ASC")
+    suspend fun getMilestonesForPack(packId: String): List<WalkMilestoneEntity>
+
+    @Insert
+    suspend fun insertMilestone(milestone: WalkMilestoneEntity): Long
+}
+
+@Dao
+interface CaregiverSanctuaryDao {
+    @Query("SELECT * FROM caregiver_sanctuary_config WHERE id = 1")
+    suspend fun getConfig(): CaregiverSanctuaryEntity?
+
+    @Upsert
+    suspend fun upsertConfig(config: CaregiverSanctuaryEntity)
+}

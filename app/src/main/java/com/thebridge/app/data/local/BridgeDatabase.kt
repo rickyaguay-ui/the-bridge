@@ -19,8 +19,10 @@ import net.sqlcipher.database.SupportFactory
         UserEventEntity::class,
         StoneOfRemembranceEntity::class,
         StickyNoteEntity::class,
+        WalkMilestoneEntity::class,
+        CaregiverSanctuaryEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 @TypeConverters(BridgeTypeConverters::class)
@@ -31,6 +33,8 @@ abstract class BridgeDatabase : RoomDatabase() {
     abstract fun eventLogDao(): EventLogDao
     abstract fun stoneOfRemembranceDao(): StoneOfRemembranceDao
     abstract fun stickyNoteDao(): StickyNoteDao
+    abstract fun walkMilestoneDao(): WalkMilestoneDao
+    abstract fun caregiverSanctuaryDao(): CaregiverSanctuaryDao
 
     companion object {
         private const val DATABASE_NAME = "the-bridge.db"
@@ -74,6 +78,39 @@ abstract class BridgeDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `walk_milestones` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `mosaicPackId` TEXT NOT NULL,
+                        `stoneId` TEXT NOT NULL,
+                        `status` TEXT NOT NULL,
+                        `reflectionNote` TEXT NOT NULL,
+                        `unlockedAtEpochMillis` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_walk_milestones_mosaicPackId_unlockedAtEpochMillis` ON `walk_milestones` (`mosaicPackId`, `unlockedAtEpochMillis`)"
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `caregiver_sanctuary_config` (
+                        `id` INTEGER NOT NULL PRIMARY KEY,
+                        `localChurchName` TEXT NOT NULL,
+                        `youtubeChannelUrl` TEXT NOT NULL,
+                        `customSanctuaryImageUri` TEXT,
+                        `customScreenImageUri` TEXT,
+                        `highContrastEnabled` INTEGER NOT NULL DEFAULT 0,
+                        `updatedAtEpochMillis` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         @Volatile
         private var instance: BridgeDatabase? = null
 
@@ -89,7 +126,7 @@ abstract class BridgeDatabase : RoomDatabase() {
 
             return Room.databaseBuilder(context, BridgeDatabase::class.java, DATABASE_NAME)
                 .openHelperFactory(supportFactory)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
         }
     }

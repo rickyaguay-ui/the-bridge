@@ -1,3 +1,6 @@
 <resources>
-    <string name="app_name">The Bridge</string>
+    <string name="app_name">C4 Ministries — The Bridge</string>
+    <string name="c4_ministry_name">C4 Ministries</string>
+    <string name="c4_ministry_mission">Equipping our church family to walk daily with Christ, care for the homebound, and remember God’s faithfulness together.</string>
+    <string name="bridge_subtitle">The Bridge</string>
 </resources>

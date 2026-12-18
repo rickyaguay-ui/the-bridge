@@ -20,4 +20,10 @@ class BridgeTypeConverters {
 
     @TypeConverter
     fun toConversationActor(value: String): ConversationActor = ConversationActor.valueOf(value)
+
+    @TypeConverter
+    fun fromWalkStatus(value: WalkStatus): String = value.name
+
+    @TypeConverter
+    fun toWalkStatus(value: String): WalkStatus = WalkStatus.valueOf(value)
 }

@@ -114,3 +114,24 @@ data class StickyNoteEntity(
     val createdAtEpochMillis: Long,
     val updatedAtEpochMillis: Long,
 )
+
+@Entity(tableName = "walk_milestones", indices = [Index(value = ["mosaicPackId", "unlockedAtEpochMillis"])])
+data class WalkMilestoneEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val mosaicPackId: String,
+    val stoneId: String,
+    val status: WalkStatus,
+    val reflectionNote: String,
+    val unlockedAtEpochMillis: Long,
+)
+
+@Entity(tableName = "caregiver_sanctuary_config")
+data class CaregiverSanctuaryEntity(
+    @PrimaryKey val id: Long = 1,
+    val localChurchName: String = "C4 Ministries",
+    val youtubeChannelUrl: String = "",
+    val customSanctuaryImageUri: String? = null,
+    val customScreenImageUri: String? = null,
+    val highContrastEnabled: Boolean = false,
+    val updatedAtEpochMillis: Long = 0L,
+)

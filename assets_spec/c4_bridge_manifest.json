@@ -175,7 +175,7 @@
       "id": "note_batch_peace",
       "topic": "peace",
       "imageOut": "app/src/main/assets/sticky_notes/note_batch_peace.png",
-      "imagePrompt": "Soft lavender-twilight parchment sticky note badge with subtle dove emblem, warm handmade paper texture, minimal clean center space, no text, no watermarks",
+      "imagePrompt": "Pale lavender handmade paper card with a minimal white dove symbol in the corner, clean studio lighting, no text, no watermarks",
       "audioOut": "app/src/main/assets/narration/sticky_notes/batch_peace.mp3",
       "narrationText": "Prince of Peace, quiet anxious thoughts and guard every home with stillness that passes understanding."
     },

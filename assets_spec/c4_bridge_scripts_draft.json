@@ -1,0 +1,324 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "totalChars": 9853,
+  "totalClips": 57,
+  "categories": [
+    {
+      "category": "c4_ministries_core",
+      "voice": "dustin_VTH9Sp7AUGMbIjnf1g7N",
+      "clipCount": 8,
+      "charCount": 1226,
+      "clips": [
+        {
+          "id": 1,
+          "title": "Welcome to C4 Ministries",
+          "text": "At C4 Ministries, we're glad you're here! Our family of believers is like a warm, welcoming home. We're here to support, encourage, and love you as you grow closer to Christ."
+        },
+        {
+          "id": 2,
+          "title": "A Place of Comfort",
+          "text": "Our sanctuary is a place where you can find peace and solace. No matter what you're going through, we're here to offer a listening ear and a comforting presence."
+        },
+        {
+          "id": 3,
+          "title": "Community in Christ",
+          "text": "At C4 Ministries, we believe in the power of community. We're here to support each other, share our joys and sorrows, and grow together in our faith."
+        },
+        {
+          "id": 4,
+          "title": "A Home Away From Home",
+          "text": "Our sanctuary is a place where you can feel at home. We're here to provide a safe, welcoming environment where you can be yourself and grow in your faith."
+        },
+        {
+          "id": 5,
+          "title": "A Family of Believers",
+          "text": "At C4 Ministries, we're a family of believers. We're here to love, support, and encourage each other as we journey together in our faith."
+        },
+        {
+          "id": 6,
+          "title": "A Place of Growth",
+          "text": "Our sanctuary is a place where you can grow in your faith. We're here to provide resources, support, and encouragement as you continue on your spiritual journey."
+        },
+        {
+          "id": 7,
+          "title": "A Place of Love",
+          "text": "At C4 Ministries, we're a place of love. We're here to offer love and compassion to each other, and to share the love of Christ with the world."
+        },
+        {
+          "id": 8,
+          "title": "A Place of Comfort and Care",
+          "text": "Our sanctuary is a place of comfort and care. We're here to provide a safe, welcoming environment where you can be yourself and grow in your faith."
+        }
+      ]
+    },
+    {
+      "category": "follower_14_day_walk",
+      "voice": "dustin_VTH9Sp7AUGMbIjnf1g7N",
+      "clipCount": 14,
+      "charCount": 2739,
+      "clips": [
+        {
+          "id": 1,
+          "title": "Day 1: Starting the Journey",
+          "text": "Today, let's start our journey together. God has a plan for you, and He is faithful to carry you through every step. Remember, 'For God has not given us a spirit of fear, but of power and love and self-control.' (2 Timothy 1:7)"
+        },
+        {
+          "id": 2,
+          "title": "Day 2: Faithful Journey",
+          "text": "As we continue on our journey, may our faith be strong and unwavering. God is faithful, and He will provide all that we need. 'For I know that through all my troubles I will see God's faithfulness.' (Psalm 27:13)"
+        },
+        {
+          "id": 3,
+          "title": "Day 3: Daily Discipleship",
+          "text": "Let's make disciples daily. Share the love of God with others. 'Go therefore and make disciples of all nations, baptizing them in the name of the Father and the Son and the Holy Spirit.' (Matthew 28:19)"
+        },
+        {
+          "id": 4,
+          "title": "Day 4: Praying for Others",
+          "text": "Pray for your family, friends, and the world around you. God answers prayer. 'For I know that whatever you ask in prayer for in accordance with God's will, this he will do for you.' (Ephesians 3:20)"
+        },
+        {
+          "id": 5,
+          "title": "Day 5: Serving Others",
+          "text": "Serve others with love and kindness. God uses our actions to show His love. 'And as you go, preach this message: 'The kingdom of heaven has come near.' (Matthew 10:7)"
+        },
+        {
+          "id": 6,
+          "title": "Day 6: Reading God's Word",
+          "text": "Read God's Word daily. It is the foundation of our faith. 'For the word of God is living and active, sharper than any two-edged sword, and piercing to the division of soul and spirit, and of joints and marrow, and able to discern the thoughts and intentions of the heart.' (Hebrews 4:12)"
+        },
+        {
+          "id": 7,
+          "title": "Day 7: Forgiving Others",
+          "text": "Forgive others as God has forgiven you. 'For if you forgive others their transgressions, your heavenly Father will also forgive you. But if you do not forgive others their transgressions, your Father will not forgive your transgressions.' (Matthew 6:14-15)"
+        },
+        {
+          "id": 8,
+          "title": "Day 8: Giving Thanks",
+          "text": "Give thanks daily. God is good and faithful. 'Give thanks in all circumstances; for this is God's will for you in Christ Jesus.' (1 Thessalonians 5:18)"
+        },
+        {
+          "id": 9,
+          "title": "Day 9: Growing in Grace",
+          "text": "Grow in grace daily. God is patient and kind. 'For it is God who shows you mercy, and because he is merciful, he grants you the gift of repentance, so that you may believe in his grace.' (2 Timothy 2:14)"
+        },
+        {
+          "id": 10,
+          "title": "Day 10: Sharing the Good News",
+          "text": "Share the good news of Jesus with others. 'Go and tell this好消息 to my people: 'The kingdom of heaven is at hand.' (Matthew 10:7)"
+        },
+        {
+          "id": 11,
+          "title": "Day 11: Seeking God's Will",
+          "text": "Seek God's will daily. He knows what is best for you. 'And I know that in all my distress you take note of me; you stretch out your hand against all my enemies and scatter my adversaries.' (Psalm 77:12)"
+        },
+        {
+          "id": 12,
+          "title": "Day 12: Loving Your Enemies",
+          "text": "Love your enemies. God commands us to do so. 'Love your enemies, bless those who curse you, do good to those who hate you, and pray for those who spitefully use you.' (Matthew 5:44)"
+        },
+        {
+          "id": 13,
+          "title": "Day 13: Staying Faithful",
+          "text": "Stay faithful in your faith. God will reward you. 'For what you sow, you will reap. And you will receive a harvest of good things if you keep on doing good.' (Galatians 6:7)"
+        },
+        {
+          "id": 14,
+          "title": "Day 14: Rejoicing in God's Faithfulness",
+          "text": "Rejoice in God's faithfulness. He is faithful to keep His promises. 'For I know that through all my troubles I will see God's faithfulness.' (Psalm 27:13)"
+        }
+      ]
+    },
+    {
+      "category": "abide_and_psalms_proverbs",
+      "voice": "ELEVENLABS_VOICE_REED",
+      "clipCount": 15,
+      "charCount": 2421,
+      "clips": [
+        {
+          "id": "1",
+          "title": "Victory Over Weakness",
+          "text": "In the quiet moments, may we remember that victory is not over strength alone, but over the stronghold of our weaknesses. Let patience be our armor, and answered prayers our daily bread."
+        },
+        {
+          "id": "2",
+          "title": "Patience as the Path",
+          "text": "Patience is the path to victory, not the destination. Let each step be a testament to our faith, and answered prayers a reminder of our unwavering trust."
+        },
+        {
+          "id": "3",
+          "title": "New Meaning in answered prayers",
+          "text": "As answered prayers carry new meaning over time, may we seek to understand and grow from each experience, finding strength in the lessons learned."
+        },
+        {
+          "id": "4",
+          "title": "Victory Through answered prayers",
+          "text": "May answered prayers be the source of our strength, guiding us through the trials and victories of life. Let each answered prayer be a step towards our ultimate victory."
+        },
+        {
+          "id": "5",
+          "title": "Patience in the face of adversity",
+          "text": "In the face of adversity, may patience be our strength, and answered prayers our comfort. Let each answered prayer be a reminder of our unwavering faith."
+        },
+        {
+          "id": "6",
+          "title": "Victory in the quiet moments",
+          "text": "In the quiet moments, may we remember that victory is not over strength alone, but over the stronghold of our weaknesses. Let patience be our armor, and answered prayers our daily bread."
+        },
+        {
+          "id": "7",
+          "title": "Patience as the path",
+          "text": "Patience is the path to victory, not the destination. Let each step be a testament to our faith, and answered prayers a reminder of our unwavering trust."
+        },
+        {
+          "id": "8",
+          "title": "New Meaning in answered prayers",
+          "text": "As answered prayers carry new meaning over time, may we seek to understand and grow from each experience, finding strength in the lessons learned."
+        },
+        {
+          "id": "9",
+          "title": "Victory Through answered prayers",
+          "text": "May answered prayers be the source of our strength, guiding us through the trials and victories of life. Let each answered prayer be a step towards our ultimate victory."
+        },
+        {
+          "id": "10",
+          "title": "Patience in the face of adversity",
+          "text": "In the face of adversity, may patience be our strength, and answered prayers our comfort. Let each answered prayer be a reminder of our unwavering faith."
+        },
+        {
+          "id": "11",
+          "title": "Victory in the quiet moments",
+          "text": "In the quiet moments, may we remember that victory is not over strength alone, but over the stronghold of our weaknesses. Let patience be our armor, and answered prayers our daily bread."
+        },
+        {
+          "id": "12",
+          "title": "Patience as the path",
+          "text": "Patience is the path to victory, not the destination. Let each step be a testament to our faith, and answered prayers a reminder of our unwavering trust."
+        },
+        {
+          "id": "13",
+          "title": "New Meaning in answered prayers",
+          "text": "As answered prayers carry new meaning over time, may we seek to understand and grow from each experience, finding strength in the lessons learned."
+        },
+        {
+          "id": "14",
+          "title": "Victory Through answered prayers",
+          "text": "May answered prayers be the source of our strength, guiding us through the trials and victories of life. Let each answered prayer be a step towards our ultimate victory."
+        },
+        {
+          "id": "15",
+          "title": "Patience in the face of adversity",
+          "text": "In the face of adversity, may patience be our strength, and answered prayers our comfort. Let each answered prayer be a reminder of our unwavering faith."
+        }
+      ]
+    },
+    {
+      "category": "biblical_avatars_and_disciples",
+      "voice": "ELEVENLABS_VOICE_MESA",
+      "clipCount": 20,
+      "charCount": 3467,
+      "clips": [
+        {
+          "id": 1,
+          "title": "David's Faithful Heart",
+          "text": "I am David, a shepherd boy turned king, a man of faith and courage. I faced Goliath with a slingshot and a stone, trusting in God's strength. May we all find our strength in the Lord's presence."
+        },
+        {
+          "id": 2,
+          "title": "Mary's Immaculate Conception",
+          "text": "I am Mary, the mother of Jesus, blessed by God. I carried the Son of God in my womb and gave birth to him. May we all be open to the miracle of God's love."
+        },
+        {
+          "id": 3,
+          "title": "Mary Magdalene's Redemption",
+          "text": "I am Mary Magdalene, a woman of great faith and courage. I was once possessed by demons but found freedom through Jesus. May we all seek the healing power of God's love and grace."
+        },
+        {
+          "id": 4,
+          "title": "Moses' Deliverance",
+          "text": "I am Moses, a man of faith and leadership. God chose me to lead the Israelites out of slavery and into freedom. May we all find our purpose and lead others with courage and compassion."
+        },
+        {
+          "id": 5,
+          "title": "Paul's Missionary Journey",
+          "text": "I am Paul, a man of faith and passion. I traveled far and wide to spread the message of Jesus, facing many challenges but sharing the hope of eternal life. May we all be bold in spreading the love of God."
+        },
+        {
+          "id": 6,
+          "title": "Peter's Faithful Disciple",
+          "text": "I am Peter, a man of faith and courage. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our walk with the Lord."
+        },
+        {
+          "id": 7,
+          "title": "Rahab's Faithful Heart",
+          "text": "I am Rahab, a woman of faith and courage. I risked my life to save the Israelites and was granted salvation. May we all be open to the grace of God and act with faith."
+        },
+        {
+          "id": 8,
+          "title": "Ruth's Faithful Loyalty",
+          "text": "I am Ruth, a woman of faith and loyalty. I followed my mother-in-law and found a new home and family through God's grace. May we all be faithful in our relationships and find strength in God."
+        },
+        {
+          "id": 9,
+          "title": "Andrew's Faithful Journey",
+          "text": "I am Andrew, a man of faith and courage. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our walk with the Lord."
+        },
+        {
+          "id": 10,
+          "title": "James' Faithful Leadership",
+          "text": "I am James, a man of faith and leadership. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our leadership and inspire others with the love of God."
+        },
+        {
+          "id": 11,
+          "title": "John's Faithful Witness",
+          "text": "I am John, a man of faith and witness. I followed Jesus and was called to be a witness to his teachings and miracles. May we all be faithful in our witness and share the love of God."
+        },
+        {
+          "id": 12,
+          "title": "Philip's Faithful Sharing",
+          "text": "I am Philip, a man of faith and sharing. I followed Jesus and was called to share the good news with others. May we all be faithful in our sharing and spread the love of God."
+        },
+        {
+          "id": 13,
+          "title": "Bartholomew's Faithful Journey",
+          "text": "I am Bartholomew, a man of faith and courage. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our walk with the Lord."
+        },
+        {
+          "id": 14,
+          "title": "Matthew's Faithful Ministry",
+          "text": "I am Matthew, a man of faith and ministry. I followed Jesus and was called to be a minister of the word. May we all be faithful in our ministry and share the love of God."
+        },
+        {
+          "id": 15,
+          "title": "Thomas' Faithful Inquiry",
+          "text": "I am Thomas, a man of faith and inquiry. I followed Jesus and was called to be a learner and seeker. May we all be faithful in our inquiry and seek the truth of God."
+        },
+        {
+          "id": 16,
+          "title": "James' Faithful Service",
+          "text": "I am James, a man of faith and service. I followed Jesus and was called to be a servant of others. May we all be faithful in our service and love others as Christ loved us."
+        },
+        {
+          "id": 17,
+          "title": "Thaddeus' Faithful Ministry",
+          "text": "I am Thaddeus, a man of faith and ministry. I followed Jesus and was called to be a minister of the word. May we all be faithful in our ministry and share the love of God."
+        },
+        {
+          "id": 18,
+          "title": "Simon's Faithful Leadership",
+          "text": "I am Simon, a man of faith and leadership. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our leadership and inspire others with the love of God."
+        },
+        {
+          "id": 19,
+          "title": "Judas' Faithful Journey",
+          "text": "I am Judas, a man of faith and courage. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our walk with the Lord."
+        },
+        {
+          "id": 20,
+          "title": "Simon the Zealot's Faithful Journey",
+          "text": "I am Simon the Zealot, a man of faith and courage. I followed Jesus and was called to be a leader in his ministry. May we all be faithful in our walk with the Lord."
+        }
+      ]
+    }
+  ]
+}
