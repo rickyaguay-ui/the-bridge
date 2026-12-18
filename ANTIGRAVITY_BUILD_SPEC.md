@@ -78,7 +78,9 @@ Keep `user_event_log` strictly append-only. Add Phase 1 tables via `MIGRATION_3_
   - Submitting a prayer triggers a Compose `Canvas` + `fx_frankincense_wisp.png` rising smoke animation over `fx_incense_burner.png`.
 
 ### 2.3 C4 Ministries Integration Layer (Katie & Dustin)
+- **Official C4 Brand Palette (from Katie's Artwork):** Deep Navy `#0A1633`, C4 Blue `#0077C8`, Teal `#00A896`, Gold `#FDB813`, Crimson `#D92B2B` (reference files saved in `docs/c4_brand_refs/`).
 - **Decoupled Church Config (`ChurchMinistryProfile`):** Keeps Ricky's core Bridge experience intact while letting C4 Ministries (Katie & Dustin) plug in their church name, YouTube channel/livestream links, C4 stained-glass & era artwork (`assets_spec/c4_bridge_manifest.json`), announcements, volunteer/planning board items, and verified Shepherd OAuth access.
+- **Katie's Studio & Congregation Keepsakes:** Supports generating/exporting church event flyers (matching/upgrading C4's *Christmas Dinner* and *Outpouring 2027* style), **Memory Tins** (photo collages from church events), and **Collectible Faith Figures** (like Dustin's figure) from congregation photo shoots.
 - **Zero-Lock-In Design:** Any church-specific copy, schedule, or media pack can be updated or swapped without touching `user_event_log` or the core Follower/Abide/Caregiver flows.
 
 ---

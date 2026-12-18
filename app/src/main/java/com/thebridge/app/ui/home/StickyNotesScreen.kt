@@ -42,6 +42,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.thebridge.app.data.local.StickyNoteEntity
+import com.thebridge.app.data.local.StickyTopic
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 
 private val Charcoal = Color(0xFF0A0500)
 private val Gold = Color(0xFFD4AF37)
@@ -108,6 +111,24 @@ fun StickyNotesScreen(
             )
 
             Text("Answered Prayer ? Set Stone of Remembrance?", color = Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                StickyTopic.entries.forEach { topic ->
+                    val selected = categoryTag.equals(topic.label, ignoreCase = true)
+                    OutlinedButton(
+                        onClick = { categoryTag = topic.label },
+                        border = BorderStroke(1.5.dp, Color(topic.colorHex)),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = if (selected) Color(topic.colorHex).copy(alpha = 0.3f) else Color.Transparent,
+                        ),
+                    ) {
+                        Text(topic.label, color = Parchment, fontSize = 12.sp)
+                    }
+                }
+            }
 
             OutlinedTextField(
                 value = categoryTag,

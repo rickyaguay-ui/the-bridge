@@ -56,6 +56,8 @@ fun HomeScreen(
     onOpenPsalmsProverbs: () -> Unit,
     onOpenStickyNotes: () -> Unit,
     onOpenStones: () -> Unit,
+    onOpenMyWalk: () -> Unit = {},
+    onOpenCaregiverSanctuary: () -> Unit = {},
     onOpenAskFurther: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -145,6 +147,20 @@ fun HomeScreen(
                 },
                 actionLabel = "Open",
                 onClick = onOpenStones,
+            )
+
+            HomeFeatureCard(
+                title = "My Walk • C4 Mosaic",
+                subtitle = "Light stained-glass stones along your walk.",
+                actionLabel = "Open",
+                onClick = onOpenMyWalk,
+            )
+
+            HomeFeatureCard(
+                title = "Caregiver Home Sanctuary",
+                subtitle = "Upload your local church photo and open YouTube streams.",
+                actionLabel = "Open",
+                onClick = onOpenCaregiverSanctuary,
             )
 
             HomeFeatureCard(

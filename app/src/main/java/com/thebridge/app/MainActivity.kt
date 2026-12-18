@@ -26,17 +26,21 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.thebridge.app.data.local.CaregiverSanctuaryEntity
 import com.thebridge.app.data.local.EventSource
 import com.thebridge.app.data.local.StickyNoteEntity
 import com.thebridge.app.data.local.StoneOfRemembranceEntity
 import com.thebridge.app.data.local.UserEventEntity
 import com.thebridge.app.data.local.UserProfileEntity
+import com.thebridge.app.data.local.WalkMilestoneEntity
 import com.thebridge.app.data.local.WordProgressEntity
 import com.thebridge.app.onboarding.AppScreen
 import com.thebridge.app.onboarding.ModeSelectionUpdater
 import com.thebridge.app.onboarding.OnboardingRouter
+import com.thebridge.app.ui.caregiver.CaregiverSanctuaryScreen
 import com.thebridge.app.ui.home.AskFurtherScreen
 import com.thebridge.app.ui.home.HomeScreen
+import com.thebridge.app.ui.home.MyWalkMosaicScreen
 import com.thebridge.app.ui.home.StickyNotesScreen
 import com.thebridge.app.ui.home.StonesOfRemembranceScreen
 import com.thebridge.app.ui.onboarding.AvatarSelection
@@ -73,6 +77,8 @@ private const val ROUTE_FOLLOWER_PLAN = "follower_plan"
 private const val ROUTE_PSALMS_PROVERBS = "psalms_proverbs"
 private const val ROUTE_STICKY_NOTES = "sticky_notes"
 private const val ROUTE_STONES = "stones"
+private const val ROUTE_MY_WALK = "my_walk"
+private const val ROUTE_CAREGIVER_SANCTUARY = "caregiver_sanctuary"
 private const val ROUTE_ASK_FURTHER = "ask_further"
 
 private fun walkthroughStickyNotesRoute(avatar: BiblicalAvatar) = "walkthrough_sticky_notes/${avatar.name}"
@@ -251,6 +257,8 @@ private fun BridgeRoot() {
                 onOpenPsalmsProverbs = { navController.navigate(ROUTE_PSALMS_PROVERBS) },
                 onOpenStickyNotes = { navController.navigate(ROUTE_STICKY_NOTES) },
                 onOpenStones = { navController.navigate(ROUTE_STONES) },
+                onOpenMyWalk = { navController.navigate(ROUTE_MY_WALK) },
+                onOpenCaregiverSanctuary = { navController.navigate(ROUTE_CAREGIVER_SANCTUARY) },
                 onOpenAskFurther = { navController.navigate(ROUTE_ASK_FURTHER) },
             )
         }
@@ -424,6 +432,74 @@ private fun BridgeRoot() {
                     scope.launch {
                         stoneDao.deleteStoneById(id)
                         stones = stoneDao.getAllStones()
+                    }
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(ROUTE_MY_WALK) {
+            val walkDao = remember { app.database.walkMilestoneDao() }
+            val eventDao = remember { app.database.eventLogDao() }
+            var milestones by remember { mutableStateOf<List<WalkMilestoneEntity>>(emptyList()) }
+
+            LaunchedEffect(Unit) {
+                milestones = walkDao.getAllMilestones()
+            }
+
+            MyWalkMosaicScreen(
+                milestones = milestones,
+                onAddMilestone = { packId, stoneId, status, note ->
+                    scope.launch {
+                        val now = System.currentTimeMillis()
+                        walkDao.insertMilestone(
+                            WalkMilestoneEntity(
+                                mosaicPackId = packId,
+                                stoneId = stoneId,
+                                status = status,
+                                reflectionNote = note,
+                                unlockedAtEpochMillis = now,
+                            )
+                        )
+                        eventDao.insertEvent(
+                            UserEventEntity(
+                                source = EventSource.WORD,
+                                eventType = "walk_milestone_recorded",
+                                payload = "$packId|$stoneId|${status.name}",
+                                createdAtEpochMillis = now,
+                            )
+                        )
+                        milestones = walkDao.getAllMilestones()
+                    }
+                },
+                onOpenStonesDetail = { navController.navigate(ROUTE_STONES) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(ROUTE_CAREGIVER_SANCTUARY) {
+            val caregiverDao = remember { app.database.caregiverSanctuaryDao() }
+            val eventDao = remember { app.database.eventLogDao() }
+            var config by remember { mutableStateOf(CaregiverSanctuaryEntity()) }
+
+            LaunchedEffect(Unit) {
+                config = caregiverDao.getConfig() ?: CaregiverSanctuaryEntity()
+            }
+
+            CaregiverSanctuaryScreen(
+                config = config,
+                onSaveConfig = { updated ->
+                    scope.launch {
+                        caregiverDao.upsertConfig(updated)
+                        eventDao.insertEvent(
+                            UserEventEntity(
+                                source = EventSource.SYSTEM,
+                                eventType = "caregiver_sanctuary_saved",
+                                payload = updated.localChurchName,
+                                createdAtEpochMillis = System.currentTimeMillis(),
+                            )
+                        )
+                        config = updated
                     }
                 },
                 onBack = { navController.popBackStack() },
